@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع القلوب المتحركة</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffebee; /* لون خلفية هادئ */
+            overflow: hidden; /* لمنع ظهور أشرطة التمرير */
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: #d32f2f;
+            z-index: 1; /* لجعل النص فوق القلوب */
+        }
+
+        /* تصميم القلب */
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 20px;
+            user-select: none;
+            /* استدعاء الحركة */
+            animation: moveUp 5s linear infinite;
+            opacity: 0;
+        }
+
+        /* تعريف حركة الصعود والاختفاء */
+        @keyframes moveUp {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>مرحباً بك في موقع القلوب! ❤️</h1>
+
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // إضافة شكل القلب
+            heart.innerHTML = '❤️';
+            
+            // تحديد مكان عشوائي للبدء من أسفل الشاشة
+            heart.style.left = Math.random() * 100 + "vw";
+            
+            // تحديد سرعة عشوائية للحركة
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+            
+            // تحديد حجم عشوائي
+            heart.style.fontSize = Math.random() * 20 + 10 + "px";
+
+            document.body.appendChild(heart);
+
+            // حذف القلب من المتصفح بعد انتهاء الحركة لتوفير الذاكرة
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // إنشاء قلب جديد كل 300 مللي ثانية
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
